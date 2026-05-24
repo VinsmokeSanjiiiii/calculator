@@ -1,0 +1,244 @@
+:root {
+    --bg-main: #f3f4f6;
+    --bg-calc: #ffffff;
+    --bg-panel: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    --btn-bg: #f9fafb;
+    --btn-bg-hover: #e5e7eb;
+    --btn-operator: #e0e7ff;
+    --btn-operator-text: #4f46e5;
+    --btn-equals: #4f46e5;
+    --btn-equals-text: #ffffff;
+    --border-color: #e5e7eb;
+    --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    --error-color: #ef4444;
+}
+
+body.dark-mode {
+    --bg-main: #111827;
+    --bg-calc: #1f2937;
+    --bg-panel: #1f2937;
+    --text-main: #f9fafb;
+    --text-muted: #9ca3af;
+    --btn-bg: #374151;
+    --btn-bg-hover: #4b5563;
+    --btn-operator: #312e81;
+    --btn-operator-text: #818cf8;
+    --btn-equals: #6366f1;
+    --btn-equals-text: #ffffff;
+    --border-color: #374151;
+    --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', -apple-system, sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 1rem;
+}
+
+.theme-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-panel);
+    color: var(--text-main);
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 900px;
+}
+
+@media (min-width: 768px) {
+    .app-container {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+}
+
+.calculator {
+    background-color: var(--bg-calc);
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow);
+    flex: 1;
+    min-width: 320px;
+}
+
+.display {
+    text-align: right;
+    padding: 1rem 0.5rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.expression {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    min-height: 1.2rem;
+    margin-bottom: 0.5rem;
+    font-family: 'Fira Code', monospace;
+}
+
+.input {
+    background: transparent;
+    border: none;
+    color: var(--text-main);
+    font-size: 2.5rem;
+    font-weight: 600;
+    text-align: right;
+    width: 100%;
+    outline: none;
+    font-family: 'Fira Code', monospace;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+}
+
+.key {
+    border: none;
+    background-color: var(--btn-bg);
+    color: var(--text-main);
+    font-size: 1.25rem;
+    font-weight: 500;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.key:hover {
+    background-color: var(--btn-bg-hover);
+}
+
+.key.operator {
+    background-color: var(--btn-operator);
+    color: var(--btn-operator-text);
+    font-weight: 600;
+}
+
+.key.action {
+    color: var(--text-muted);
+}
+
+.key.equals {
+    background-color: var(--btn-equals);
+    color: var(--btn-equals-text);
+}
+
+.key.pressed {
+    transform: scale(0.95);
+    opacity: 0.8;
+}
+
+.info-panel {
+    background-color: var(--bg-panel);
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 400px;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+}
+
+.copy-btn {
+    background: none;
+    border: 1px solid var(--border-color);
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.5rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 0.875rem;
+}
+
+.copy-btn:hover {
+    background-color: var(--btn-bg);
+}
+
+.steps-container {
+    flex: 1;
+    overflow-y: auto;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.placeholder-text {
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 2rem;
+    font-style: italic;
+}
+
+.math-font {
+    font-family: 'Fira Code', monospace;
+}
+
+.highlight {
+    font-weight: 600;
+    font-size: 1.25rem;
+    color: var(--btn-equals);
+}
+
+.result-steps ul {
+    list-style: none;
+    margin: 1rem 0;
+    padding-left: 1rem;
+    border-left: 2px solid var(--border-color);
+}
+
+.result-steps li {
+    margin-bottom: 1.2rem;
+    color: var(--text-main);
+    line-height: 1.5;
+}
+
+.error-msg {
+    color: var(--error-color);
+    background-color: rgba(239, 68, 68, 0.1);
+    padding: 1rem;
+    border-radius: 0.5rem;
+    border-left: 4px solid var(--error-color);
+}
+.error-hint {
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+    opacity: 0.8;
+}
